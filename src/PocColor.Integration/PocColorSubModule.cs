@@ -24,7 +24,7 @@ public sealed class PocColorSubModule : MBSubModuleBase
     protected override void OnBeforeInitialModuleScreenSetAsRoot()
     {
         base.OnBeforeInitialModuleScreenSetAsRoot();
-        InformationManager.DisplayMessage(new InformationMessage("POC color mod [2.0.1]: loaded!"));
+        InformationManager.DisplayMessage(new InformationMessage("POC color mod [2.0.2]: loaded!"));
     }
 
     protected override void InitializeGameStarter(Game game, IGameStarter starterObject)

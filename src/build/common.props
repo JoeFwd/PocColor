@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <BuildVersion>2.0.1</BuildVersion>
+    <BuildVersion>2.0.2</BuildVersion>
     <GameVersion>1.5.7</GameVersion>
   </PropertyGroup>
 

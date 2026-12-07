@@ -2,7 +2,7 @@
 <Module>
   <Id value="PocColor" />
   <Name value="POC Color Randomizer mod" />
-  <Version value="v2.0.1" />
+  <Version value="v2.0.2" />
   <DefaultModule value="false" />
   <ModuleCategory value="Singleplayer" />
   <ModuleType value="Community" />

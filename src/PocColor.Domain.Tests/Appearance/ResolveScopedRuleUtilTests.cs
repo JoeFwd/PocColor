@@ -125,6 +125,69 @@ public sealed class ResolveScopedRuleUtilTests
         Assert.Equal(0xFFABCDEFu, result.PrimaryColors[0].Argb);
     }
 
+    [Theory]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    [InlineData(false, false, true)]
+    [InlineData(true, true, true)]
+    public void Hero_rule_covers_player_king_and_leader_without_their_own_rule(
+        bool isPlayer, bool isKing, bool isLeader)
+    {
+        var rules = new AppearanceRuleSet(new Dictionary<ScopeKey, RuleOverride>
+        {
+            [ScopeKey.ForUnit("Hero")] = RuleOverride.ForFixedPair(0xFFABCDEFu, 0xFFABCDEFu)
+        });
+
+        RuleOverride result = Util().Resolve(
+            rules,
+            Unit(isPlayer: isPlayer, isKing: isKing, isLeader: isLeader, isHero: true));
+
+        Assert.Equal(0xFFABCDEFu, result.PrimaryColors[0].Argb);
+    }
+
+    [Fact]
+    public void King_without_king_rule_falls_back_to_leader_before_hero()
+    {
+        var rules = new AppearanceRuleSet(new Dictionary<ScopeKey, RuleOverride>
+        {
+            [ScopeKey.ForUnit("Leader")] = RuleOverride.ForFixedPair(0xFF000001u, 0xFF000001u),
+            [ScopeKey.ForUnit("Hero")] = RuleOverride.ForFixedPair(0xFF000002u, 0xFF000002u)
+        });
+
+        RuleOverride result = Util().Resolve(
+            rules,
+            Unit(isKing: true, isLeader: true, isHero: true));
+
+        Assert.Equal(0xFF000001u, result.PrimaryColors[0].Argb);
+    }
+
+    [Fact]
+    public void Player_rule_wins_over_hero_rule()
+    {
+        var rules = new AppearanceRuleSet(new Dictionary<ScopeKey, RuleOverride>
+        {
+            [ScopeKey.ForUnit("Player")] = RuleOverride.ForFixedPair(0xFF000001u, 0xFF000001u),
+            [ScopeKey.ForUnit("Hero")] = RuleOverride.ForFixedPair(0xFF000002u, 0xFF000002u)
+        });
+
+        RuleOverride result = Util().Resolve(rules, Unit(isPlayer: true, isHero: true));
+
+        Assert.Equal(0xFF000001u, result.PrimaryColors[0].Argb);
+    }
+
+    [Fact]
+    public void Hero_never_falls_back_to_trooper_rule()
+    {
+        var rules = new AppearanceRuleSet(new Dictionary<ScopeKey, RuleOverride>
+        {
+            [ScopeKey.ForUnit("Trooper")] = RuleOverride.ForFixedPair(0xFF000001u, 0xFF000001u)
+        });
+
+        RuleOverride result = Util().Resolve(rules, Unit(isPlayer: true, isHero: true));
+
+        Assert.Null(result.PrimaryColors);
+    }
+
     // ----------------------------------------------------------------
     // PlayerKingdom / PlayerClan alias resolution
     // ----------------------------------------------------------------

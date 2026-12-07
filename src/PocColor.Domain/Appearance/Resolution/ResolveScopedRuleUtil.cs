@@ -189,31 +189,32 @@ public sealed class ResolveScopedRuleUtil : IResolveScopedRuleUtil
             yield return profile.UnitName;
         }
 
+        // The config keys are the category names, so the enum names must match them.
+        foreach (UnitCategory category in Categories(profile))
+        {
+            yield return category.ToString();
+        }
+    }
+
+    private static IEnumerable<UnitCategory> Categories(UnitProfile profile)
+    {
+        // Like PocColor v1.1.7: a missing Player, King or Leader rule falls through to the next one.
         if (profile.IsPlayer)
         {
-            yield return "Player";
-            yield break;
+            yield return UnitCategory.Player;
         }
 
         if (profile.IsKing)
         {
-            yield return "King";
-            yield break;
+            yield return UnitCategory.King;
         }
 
         if (profile.IsLeader)
         {
-            yield return "Leader";
-            yield break;
+            yield return UnitCategory.Leader;
         }
 
-        if (profile.IsHero)
-        {
-            yield return "Hero";
-            yield break;
-        }
-
-        yield return "Trooper";
+        yield return profile.IsHero ? UnitCategory.Hero : UnitCategory.Trooper;
     }
 
     private static ScopeKey Scope(string kingdomName, string clanName, string unitName)
@@ -237,4 +238,13 @@ public sealed class ResolveScopedRuleUtil : IResolveScopedRuleUtil
     }
 
     private static bool HasText(string value) => !string.IsNullOrEmpty(value);
+
+    private enum UnitCategory
+    {
+        Player,
+        King,
+        Leader,
+        Hero,
+        Trooper
+    }
 }

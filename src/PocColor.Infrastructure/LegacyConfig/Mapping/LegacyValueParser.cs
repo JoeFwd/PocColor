@@ -21,6 +21,8 @@ public sealed class LegacyValueParser
 
         switch (mode.Value)
         {
+            case 0:
+                return ColorStrategy.KeepVanilla;
             case 1:
                 return ColorStrategy.RandomConfigured;
             case 11:

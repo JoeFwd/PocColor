@@ -143,6 +143,7 @@ public sealed class LegacyValueParserTests
     // ----------------------------------------------------------------
 
     [Theory]
+    [InlineData(0, ColorStrategy.KeepVanilla)]
     [InlineData(1, ColorStrategy.RandomConfigured)]
     [InlineData(11, ColorStrategy.RandomPaired)]
     [InlineData(3, ColorStrategy.FixedPair)]

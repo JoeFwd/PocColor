@@ -8,5 +8,8 @@ public enum ColorStrategy
     FixedPair,
     BannerFirstTwo,
     BannerFirstTwoRandomOrder,
-    BannerRandomColors
+    BannerRandomColors,
+
+    // Sets no clothing colours, so the game's own colours stay.
+    KeepVanilla
 }

@@ -229,6 +229,18 @@ public sealed class ResolveColorsUtilTests
         Assert.Null(s);
     }
 
+    [Fact]
+    public void KeepVanilla_strategy_returns_null_null_even_with_configured_and_banner_colors()
+    {
+        var colors = new[] { ColorReference.FromArgb(0xFF010101u), ColorReference.FromArgb(0xFF020202u) };
+
+        var (p, s) = Util().Resolve(
+            ColorStrategy.KeepVanilla, colors, colors, colors, colors, Seq(0, 1));
+
+        Assert.Null(p);
+        Assert.Null(s);
+    }
+
     // ----------------------------------------------------------------
     // Helpers
     // ----------------------------------------------------------------

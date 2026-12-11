@@ -15,6 +15,8 @@ public interface ICampaignStateWriter
 
     void SetKingdomSecondaryColor(Kingdom kingdom, uint color);
 
+    void SetKingdomClothColors(Kingdom kingdom, uint color, uint color2);
+
     void SetKingdomBanner(Kingdom kingdom, string bannerCode);
 
     void SetClanBanner(Clan clan, string bannerCode);
@@ -40,6 +42,12 @@ public sealed class ReflectionCampaignStateWriter : ICampaignStateWriter
     {
         EnsureTarget(kingdom, nameof(kingdom));
         Bindings.Value.Kingdom.SetSecondaryColor(kingdom, color);
+    }
+
+    public void SetKingdomClothColors(Kingdom kingdom, uint color, uint color2)
+    {
+        EnsureTarget(kingdom, nameof(kingdom));
+        Bindings.Value.Kingdom.SetClothColors(kingdom, color, color2);
     }
 
     public void SetKingdomBanner(Kingdom kingdom, string bannerCode)
@@ -129,6 +137,12 @@ internal sealed class CampaignStateBindings
         {
             _color2.Set(kingdom, color);
             _secondaryBannerColor.Set(kingdom, color);
+        }
+
+        public void SetClothColors(Kingdom kingdom, uint color, uint color2)
+        {
+            _color.Set(kingdom, color);
+            _color2.Set(kingdom, color2);
         }
 
         public void SetBanner(Kingdom kingdom, Banner banner)

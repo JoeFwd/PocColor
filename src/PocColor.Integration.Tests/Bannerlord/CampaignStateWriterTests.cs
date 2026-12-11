@@ -35,6 +35,21 @@ public sealed class CampaignStateWriterTests
     }
 
     [Fact]
+    public void Writes_kingdom_cloth_colours_without_changing_banner_colours()
+    {
+        Kingdom kingdom = (Kingdom)RuntimeHelpers.GetUninitializedObject(typeof(Kingdom));
+        _writer.SetKingdomPrimaryColor(kingdom, 101);
+        _writer.SetKingdomSecondaryColor(kingdom, 202);
+
+        _writer.SetKingdomClothColors(kingdom, 303, 404);
+
+        Assert.Equal(303u, kingdom.Color);
+        Assert.Equal(404u, kingdom.Color2);
+        Assert.Equal(101u, kingdom.PrimaryBannerColor);
+        Assert.Equal(202u, kingdom.SecondaryBannerColor);
+    }
+
+    [Fact]
     public void Replaces_clan_banner_backing_state()
     {
         Clan clan = (Clan)RuntimeHelpers.GetUninitializedObject(typeof(Clan));

@@ -14,6 +14,7 @@ public sealed class CampaignAppearanceSynchronizer
     private readonly AppearanceRuleSet _rules;
     private readonly IPlanCampaignBannerUseCase _planner;
     private readonly ICampaignStateWriter _stateWriter;
+    private readonly IChooseClothColorUseCase _chooseClothColorUseCase;
     private readonly Dictionary<Clan, CampaignBannerChange> _clanChanges = new Dictionary<Clan, CampaignBannerChange>();
     private readonly Dictionary<Kingdom, KingdomColors> _kingdomColors = new Dictionary<Kingdom, KingdomColors>();
 
@@ -22,13 +23,15 @@ public sealed class CampaignAppearanceSynchronizer
         ICampaignStateWriter stateWriter,
         BannerSerializer bannerSerializer,
         CampaignBannerRegistry bannerRegistry,
-        IPlanCampaignBannerUseCase planner = null)
+        IPlanCampaignBannerUseCase planner = null,
+        IChooseClothColorUseCase chooseClothColorUseCase = null)
     {
         _rules = rules ?? new AppearanceRuleSet(null);
         _stateWriter = stateWriter ?? throw new ArgumentNullException(nameof(stateWriter));
         _bannerSerializer = bannerSerializer ?? throw new ArgumentNullException(nameof(bannerSerializer));
         _bannerRegistry = bannerRegistry ?? throw new ArgumentNullException(nameof(bannerRegistry));
         _planner = planner ?? new PlanCampaignBannerUseCase();
+        _chooseClothColorUseCase = chooseClothColorUseCase ?? new ChooseClothColorUseCase();
     }
 
     public void Synchronize()
@@ -127,6 +130,13 @@ public sealed class CampaignAppearanceSynchronizer
             _stateWriter.SetKingdomSecondaryColor(kingdom, secondaryColor.Value);
             kingdom.Banner?.ChangeIconColors(secondaryColor.Value);
         }
+
+        // Kingdom XML without color/color2 leaves the cloth colours at 0. The game reads them directly in many
+        // places, and a zero-alpha tint makes alpha-tested team-coloured items vanish.
+        _stateWriter.SetKingdomClothColors(
+            kingdom,
+            _chooseClothColorUseCase.Choose(primaryColor, kingdom.Color, kingdom.PrimaryBannerColor),
+            _chooseClothColorUseCase.Choose(secondaryColor, kingdom.Color2, kingdom.SecondaryBannerColor));
 
         _kingdomColors[kingdom] = new KingdomColors(
             primaryColor ?? kingdom.PrimaryBannerColor,

@@ -39,6 +39,7 @@ public sealed class PocColorServiceContainer
         services.AddSingleton<IResolveColorsUtil, ResolveColorsUtil>();
         services.AddSingleton<IResolveAppearanceUseCase, ResolveAppearanceUseCase>();
         services.AddSingleton<IPlanCampaignBannerUseCase, PlanCampaignBannerUseCase>();
+        services.AddSingleton<IChooseClothColorUseCase, ChooseClothColorUseCase>();
     }
 
     private static void RegisterIntegrationServices(IServiceCollection services, string moduleDirectory)

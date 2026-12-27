@@ -12,6 +12,7 @@ using PocColor.Integration.Bannerlord;
 using PocColor.Integration.HarmonyPatches;
 using PocColor.Integration.Lifecycle;
 using PocColor.Integration.Runtime;
+using TaleWorlds.CampaignSystem.AgentOrigins;
 
 namespace PocColor.Integration.DI;
 
@@ -40,6 +41,7 @@ public sealed class PocColorServiceContainer
         services.AddSingleton<IResolveAppearanceUseCase, ResolveAppearanceUseCase>();
         services.AddSingleton<IPlanCampaignBannerUseCase, PlanCampaignBannerUseCase>();
         services.AddSingleton<IChooseClothColorUseCase, ChooseClothColorUseCase>();
+        services.AddSingleton<IChooseTroopBannerUseCase, ChooseTroopBannerUseCase>();
     }
 
     private static void RegisterIntegrationServices(IServiceCollection services, string moduleDirectory)
@@ -77,6 +79,12 @@ public sealed class PocColorServiceContainer
         services.AddSingleton<IPatch>(provider => new ClanBannerColorPatch(
             provider.GetRequiredService<PocColorRuntimeBridge>(),
             PatchType.Postfix));
+        services.AddSingleton<IPatch>(provider => new TroopOriginBannerPatch(
+            provider.GetRequiredService<IChooseTroopBannerUseCase>(),
+            typeof(PartyGroupAgentOrigin)));
+        services.AddSingleton<IPatch>(provider => new TroopOriginBannerPatch(
+            provider.GetRequiredService<IChooseTroopBannerUseCase>(),
+            typeof(PartyAgentOrigin)));
     }
 
     private static string GetModuleDirectory()
